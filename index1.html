@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROK Presidential Term Countdown</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f4f4f9; margin: 0; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
+        h1 { font-size: 1.2rem; color: #333; margin-bottom: 1.5rem; }
+        #timer { font-size: 2rem; font-weight: bold; color: #003478; /* ROK Flag Blue */ }
+        .labels { font-size: 0.8rem; color: #666; margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Count Down</h1>
+        <div id="timer">Loading...</div>
+        <div class="labels">Days : Hours : Minutes : Seconds</div>
+    </div>
+
+    <script>
+        const endOfTerm = new Date("June 4, 2030 00:00:00").getTime();
+
+        const countdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = endOfTerm - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("timer").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.getElementById("timer").innerHTML = "TERM EXPIRED";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
